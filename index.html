@@ -1,12 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
 <title>Past Influence</title>
-<link rel="stylesheet" href="50-index-DcLiU7TX.css">
+<link rel="stylesheet" href="30-index-DeR2N432.css">
 </head><body style="margin:0;background:#000"><div id="root"></div>
 <script>
+var QK={0:['1-qk0.dat'],1:['2-qk1.dat'],2:['3-qk2.dat'],3:['5-qk3.dat'],4:['16-qk4.dat'],5:['17-qk5.dat'],6:['19-qk6.dat'],7:['11-qk7.dat'],8:['12-qk8.dat'],9:['14-qk9.dat'],10:['20-qk10.dat'],11:['21-qk11.dat'],12:['23-qk12.dat'],13:['24-qk13.dat']};
 var PK={0:['11-pk0.dat'],1:['27-pk1_00','22-pk1_01'],2:['13-pk2.dat'],3:['14-pk3.dat'],4:['16-pk4.dat'],5:['28-pk5_00','24-pk5_01'],6:['18-pk6.dat'],7:['25-pk7_00','30-pk7_01'],8:['20-pk8.dat'],9:['31-pk9_00','33-pk9_01'],10:['35-pk10_00','36-pk10_01'],11:['38-pk11_00','40-pk11_01'],12:['42-pk12_00','43-pk12_01'],13:['44-pk13_00','45-pk13_01'],14:['47-pk14_00']};
 async function cat(names){var bs=[];for(var n of names){var r=await fetch0(n);if(!r.ok)throw new Error(n);bs.push(await r.arrayBuffer());}return new Blob(bs)}
 var fetch0=window.fetch.bind(window);
-window.fetch=function(u,o){var m=typeof u==='string'&&u.match(/^(?:\.\/)?pk(\d+)\.dat$/);if(m){var p=PK[m[1]];if(!p)return Promise.resolve(new Response('',{status:404}));return cat(p).then(function(b){return new Response(b)})}return fetch0(u,o)};
-cat(['57-js_00','58-js_01','59-js_02']).then(function(b){return import(URL.createObjectURL(new Blob([b],{type:'text/javascript'})))}).catch(function(e){document.body.innerText='Load error: '+e.message});
+window.fetch=function(u,o){var m=typeof u==='string'&&u.match(/^(?:\.\/)?[pq]k(\d+)\.dat$/);if(m){var p=(m[0].indexOf('qk')>=0?QK:PK)[m[1]];if(!p)return Promise.resolve(new Response('',{status:404}));return cat(p).then(function(b){return new Response(b)})}return fetch0(u,o)};
+cat(['25-njs_00','27-njs_01','28-njs_02']).then(function(b){return import(URL.createObjectURL(new Blob([b],{type:'text/javascript'})))}).catch(function(e){document.body.innerText='Load error: '+e.message});
 </script></body></html>
