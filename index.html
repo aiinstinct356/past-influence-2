@@ -9,5 +9,5 @@ var PK={0:['1-m8pk0.dat?v=m8'],1:['2-m8pk1.dat?v=m8'],2:['3-m8pk2.dat?v=m8'],3:[
 async function cat(names){var bs=[];for(var n of names){var r=await fetch0(n);if(!r.ok)throw new Error(n);bs.push(await r.arrayBuffer());}return new Blob(bs)}
 var fetch0=window.fetch.bind(window);
 window.fetch=function(u,o){var m=typeof u==='string'&&u.match(/^(?:\.\/)?[pq]k(\d+)\.dat$/);if(m){var p=(m[0].indexOf('qk')>=0?QK:PK)[m[1]];if(!p)return Promise.resolve(new Response('',{status:404}));return cat(p).then(function(b){return new Response(b)})}return fetch0(u,o)};
-cat(['1-m16index.js?v=m16']).then(function(b){return import(URL.createObjectURL(new Blob([b],{type:'text/javascript'})))}).catch(function(e){document.body.innerText='Load error: '+e.message});
+cat(['1-1-m16index.js?v=m16']).then(function(b){return import(URL.createObjectURL(new Blob([b],{type:'text/javascript'})))}).catch(function(e){document.body.innerText='Load error: '+e.message});
 </script></body></html>
